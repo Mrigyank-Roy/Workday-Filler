@@ -1,0 +1,387 @@
+/* 1. SCROLLBAR KILLER - Hides scrollbars for the main extension window */
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar {
+    display: none; 
+    width: 0px;
+    background: transparent;
+}
+
+:root {
+    /* THEME: OBSIDIAN NIGHT */
+    --bg-main: #0f0f14;
+    --bg-card: #1a1a21;
+    --bg-field: #1a1a24;
+    
+    --border-subtle: #2a2a35;
+    --border-focus: #3B82F6;
+    
+    --text-primary: #ECECF0;
+    --text-secondary: #8F8F9C;
+    
+    --accent-color: #38BDF8;
+    --btn-primary-bg: #3B82F6;
+    
+    --danger-bg: #2a1515;
+    --danger-text: #F87171;
+    
+    --warning-text: #FBBF24;
+}
+
+/* 2. WHITE LINE & LAYOUT FIX */
+html {
+    background-color: var(--bg-main); /* Paints gap dark instead of white */
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 318px; /* Original content width */
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    margin: 0;
+    padding: 24px; /* Original padding */
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden; /* Keeps extension window fixed */
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+    font-weight: 800;
+    font-size: 22px; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+    text-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.status-dot {
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background-color: #2a2a35;
+    box-shadow: 0 0 0 2px var(--bg-main);
+}
+.status-dot.ready { background-color: var(--accent-color); box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+.status-dot.error { background-color: var(--danger-text); }
+
+/* SECTIONS */
+.section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+    display: block;
+    letter-spacing: 0.5px;
+}
+
+.helper-text {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* INPUT AREA - WITH INTEGRATED SCROLLBAR */
+textarea {
+    width: 100%;
+    height: 130px;
+    background-color: var(--bg-field);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 14px;
+    font-family: 'Consolas', monospace;
+    font-size: 15px;
+    resize: none;
+    outline: none;
+    box-sizing: border-box; /* Keeps textarea inside the body borders */
+    transition: all 0.2s ease;
+    
+    /* Enable vertical scrollbar inside the box */
+    overflow-y: auto; 
+}
+
+/* Custom styling for the textarea scrollbar */
+textarea::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+}
+
+textarea::-webkit-scrollbar-track {
+    background: var(--bg-field);
+    border-radius: 8px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 8px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+    background: #333345;
+}
+
+textarea:focus {
+    border-color: var(--border-focus);
+    background-color: #1f1f2e;
+}
+
+/* CONFIGURATION */
+.config-label {
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.config-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    gap: 8px;
+}
+
+/* SPEED BUTTONS */
+.config-btn {
+    flex: 1;
+    background-color: var(--bg-field);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 10px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.config-btn:hover { 
+    color: var(--text-primary); 
+    background-color: #252530; 
+    border-color: #444; 
+}
+
+.config-btn.active {
+    background-color: #262630;
+    color: var(--accent-color);
+    font-weight: 600;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* INSTRUCTION BOX */
+.instruction-box {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--warning-text);
+    background: rgba(251, 191, 36, 0.08);
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(251, 191, 36, 0.15);
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* ACTION BUTTONS */
+.btn-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.primary-btn {
+    flex: 1;
+    padding: 14px;
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.primary-btn:hover { filter: brightness(1.1); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
+.primary-btn:active { transform: scale(0.98); }
+.primary-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.8); }
+
+.secondary-btn {
+    flex: 1;
+    padding: 14px;
+    background-color: transparent;
+    color: var(--danger-text);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.secondary-btn:hover { background-color: var(--danger-bg); border-color: var(--danger-text); }
+.secondary-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* FOOTER */
+.footer {
+    margin-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.status-text { font-size: 12px; color: var(--text-secondary); }
+
+/* FOOTER LINKS */
+.footer-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 12px;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.separator {
+    color: var(--border-subtle);
+    font-size: 10px;
+}
+
+/* ========================================= */
+/* REVIEW MODAL STYLES                       */
+/* ========================================= */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 15, 20, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    width: 260px; /* Reduced width to avoid touching extension borders */
+    padding: 25px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    position: relative;
+    animation: scaleUp 0.2s ease-out;
+}
+
+.close-icon {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 20px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-icon:hover { color: var(--text-primary); }
+
+.modal-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.modal-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Rate Us Button - Stacked */
+.modal-btn.primary {
+    display: block;
+    width: 100%;
+    box-sizing: border-box; 
+    padding: 12px 0;
+    margin: 0 auto 15px auto;
+    background: var(--btn-primary-bg);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.modal-btn.primary:hover {
+    filter: brightness(1.1);
+}
+
+/* Buy Me A Coffee Button - Stacked and resized */
+.bmc-image-link {
+    display: block;
+    width: 85%; /* Reduced slightly for better balance */
+    margin: 0 auto;
+    text-align: center;
+    transition: transform 0.1s;
+}
+
+.bmc-image-link img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.bmc-image-link:active {
+    transform: scale(0.98);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp { from { transform: scale(0.9); } to { transform: scale(1); } }

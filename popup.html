@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="brand">
+            <span class="status-dot" id="statusDot"></span>
+            WORKDAY FILLER
+        </div>
+    </div>
+
+    <span class="section-title">SKILLS LIST</span>
+    
+    <div class="helper-text">
+        • Enter one skill per line<br>
+        • Match spelling to Workday dropdown exactly
+    </div>
+    
+    <textarea id="skillsInput" placeholder="Python&#10;Java&#10;React.js"></textarea>
+    
+    <span class="config-label">TYPING SPEED</span>
+    
+    <div class="config-section">
+        <button class="config-btn" id="btnSlow" data-val="2200">Slow</button>
+        <button class="config-btn active" id="btnNormal" data-val="1800">Normal</button>
+        <button class="config-btn" id="btnFast" data-val="1300">Fast</button>
+    </div>
+
+    <div class="instruction-box">
+        ⚠️ Click Workday Skills Input Field before starting
+    </div>
+
+    <div class="btn-row">
+        <button id="startBtn" class="primary-btn">START</button>
+        <button id="stopBtn" class="secondary-btn" disabled>STOP</button>
+    </div>
+
+    <div class="footer">
+        <span id="logText" class="status-text" style="display: none;">Ready</span>
+
+        <div id="footerLinks" class="footer-links">
+            <a href="https://roybuilds.vercel.app/Workday_web/workday.html" id="rateLink" target="_blank">Rate Us</a>
+            <span class="separator">|</span>
+            <a href="https://buymeacoffee.com/mrigyank_roy" id="coffeeLink" target="_blank">Buy me a Coffee</a>
+        </div>
+    </div>
+
+    <div id="reviewModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span id="closeModal" class="close-icon">&times;</span>
+            <div class="modal-icon">🎉</div>
+            <div class="modal-title">Enjoying the extension?</div>
+            <div class="modal-desc">Support us by rating or buying a coffee!</div>
+            
+            <a href="https://roybuilds.vercel.app/Workday_web/workday.html" id="modalRateBtn" class="modal-btn primary">Rate Us</a>
+            
+            <a href="#" id="modalCoffeeBtn" class="bmc-image-link">
+                <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=☕&slug=mrigyank_roy&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" />
+            </a>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

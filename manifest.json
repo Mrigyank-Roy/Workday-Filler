@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Workday Filler",
-  "version": "1.1",
-  "description": "Automate Workday skills entry",
+  "version": "1.2",
+  "description": "Automate Workday skills, education & work experience entry",
   
   "icons": {
     "16": "Images/Icons/icon16.png",
@@ -18,10 +18,18 @@
       "128": "Images/Icons/icon128.png"
     }
   },
+
   "background": {
     "service_worker": "background.js"
   },
 
   "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["*://*.workday.com/*"]
+  "host_permissions": ["*://*.workday.com/*"],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["edu_work.html", "edu_work.js", "content_edu.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }

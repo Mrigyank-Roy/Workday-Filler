@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edu & Work Experience</title>
+    <style>
+        :root {
+            --bg-main: #0f0f14;
+            --bg-card: #1a1a21;
+            --bg-field: #1a1a24;
+            --border-subtle: #2a2a35;
+            --border-focus: #3B82F6;
+            --text-primary: #ECECF0;
+            --text-secondary: #8F8F9C;
+            --accent-color: #38BDF8;
+            --btn-primary-bg: #3B82F6;
+            --danger-bg: #2a1515;
+            --danger-text: #F87171;
+            --success: #10B981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-size: 13px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .page-header .brand {
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .page-header .brand span { color: var(--accent-color); }
+
+        .save-all-btn {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: white;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: filter 0.2s;
+        }
+        .save-all-btn:hover { filter: brightness(1.1); }
+
+        .tabs {
+            display: flex;
+            padding: 20px 24px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active { color: var(--accent-color); border-bottom-color: var(--accent-color); }
+        .tab-btn:hover:not(.active) { color: var(--text-primary); }
+
+        .content { padding: 24px; max-width: 720px; margin: 0 auto; }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.5px; }
+
+        .add-entry-btn {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-color);
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .add-entry-btn:hover { background: rgba(56, 189, 248, 0.2); }
+
+        .entry-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+            animation: slideIn 0.2s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .entry-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .entry-label { font-size: 12px; font-weight: 700; color: var(--accent-color); letter-spacing: 0.5px; text-transform: uppercase; }
+
+        .delete-entry-btn {
+            background: transparent;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            color: var(--danger-text);
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .delete-entry-btn:hover { background: var(--danger-bg); border-color: var(--danger-text); }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+        .form-row.single { grid-template-columns: 1fr; }
+        .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+
+        .field-group { display: flex; flex-direction: column; gap: 6px; }
+
+        .field-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .field-label .req { color: var(--danger-text); margin-left: 2px; }
+
+        input[type="text"], input[type="number"], textarea, select {
+            background: var(--bg-field);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            color: var(--text-primary);
+            padding: 9px 12px;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        input:focus, textarea:focus, select:focus { border-color: var(--border-focus); }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%238F8F9C' d='M12.288 15.866c.117.18.31.177.424 0l4.235-6.538c.116-.18.034-.328-.176-.328H8.229c-.214 0-.29.15-.176.328z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 30px;
+            cursor: pointer;
+        }
+        select option { background: var(--bg-card); }
+
+        textarea { resize: vertical; min-height: 80px; font-size: 12px; line-height: 1.5; }
+
+        .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+        .checkbox-row input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--accent-color); }
+        .checkbox-row label { font-size: 12px; color: var(--text-secondary); cursor: pointer; }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-secondary); border: 1px dashed var(--border-subtle); border-radius: 10px; }
+        .empty-state .icon { font-size: 28px; margin-bottom: 10px; }
+        .empty-state p { font-size: 13px; }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--success);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            white-space: nowrap;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .helper-note {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            background: rgba(56, 189, 248, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            padding: 10px 14px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-header">
+        <div class="brand">WORKDAY <span>FILLER</span> — Profile</div>
+        <button class="save-all-btn" id="saveAllBtn">💾 Save All</button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="work">Work Experience</button>
+        <button class="tab-btn" data-tab="edu">Education</button>
+    </div>
+
+    <div class="content">
+
+        <div class="tab-panel active" id="tab-work">
+            <div class="helper-note">
+                Fill in your work experience entries below. These will be saved locally and available in the extension popup to auto-fill Workday forms.
+            </div>
+            <div class="section-header">
+                <span class="section-title">WORK EXPERIENCE</span>
+                <button class="add-entry-btn" id="addWorkBtn">+ Add Entry</button>
+            </div>
+            <div id="workList"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-edu">
+            <div class="helper-note">
+                Fill in your education entries below. School and Field of Study will be typed into Workday's search — match spelling as closely as possible.
+            </div>
+            <div class="section-header">
+                <span class="section-title">EDUCATION</span>
+                <button class="add-entry-btn" id="addEduBtn">+ Add Entry</button>
+            </div>
+            <div id="eduList"></div>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast">✓ Saved successfully!</div>
+
+    <script src="edu_work.js"></script>
+</body>
+</html>

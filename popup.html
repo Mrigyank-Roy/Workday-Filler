@@ -3,6 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ── POPUP TABS ── */
+        .popup-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .popup-tab-btn {
+            flex: 1;
+            padding: 8px 6px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .popup-tab-btn.active {
+            background: #262630;
+            color: var(--accent-color);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        .popup-tab-btn:hover:not(.active) { color: var(--text-primary); }
+
+        .popup-panel { display: none; }
+        .popup-panel.active { display: block; }
+
+        /* ── EDU/WORK PANEL ── */
+        .ew-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            margin-top: 14px;
+            display: block;
+        }
+
+        .ew-section-title:first-child { margin-top: 0; }
+
+        .entry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .entry-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 7px;
+            padding: 9px 12px;
+            gap: 8px;
+        }
+
+        .entry-row-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .entry-row-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .entry-row-sub {
+            font-size: 10px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+
+        .fill-btn {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: filter 0.15s;
+            flex-shrink: 0;
+        }
+
+        .fill-btn:hover { filter: brightness(1.1); }
+        .fill-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: none; }
+
+        .empty-list-msg {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 10px;
+        }
+
+        .manage-btn {
+            width: 100%;
+            margin-top: 14px;
+            padding: 11px;
+            background: transparent;
+            border: 1px dashed var(--border-subtle);
+            color: var(--text-secondary);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .manage-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .ew-status {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 10px;
+            min-height: 16px;
+        }
+
+        .ew-warning {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 10px;
+            color: var(--warning-text);
+            background: rgba(251, 191, 36, 0.07);
+            border: 1px solid rgba(251, 191, 36, 0.15);
+            padding: 8px;
+            border-radius: 5px;
+            line-height: 1.4;
+        }
+    </style>
 </head>
 <body>
 
@@ -13,51 +170,85 @@
         </div>
     </div>
 
-    <span class="section-title">SKILLS LIST</span>
-    
-    <div class="helper-text">
-        • Enter one skill per line<br>
-        • Match spelling to Workday dropdown exactly
-    </div>
-    
-    <textarea id="skillsInput" placeholder="Python&#10;Java&#10;React.js"></textarea>
-    
-    <span class="config-label">TYPING SPEED</span>
-    
-    <div class="config-section">
-        <button class="config-btn" id="btnSlow" data-val="2200">Slow</button>
-        <button class="config-btn active" id="btnNormal" data-val="1800">Normal</button>
-        <button class="config-btn" id="btnFast" data-val="1300">Fast</button>
+    <!-- TABS -->
+    <div class="popup-tabs">
+        <button class="popup-tab-btn active" id="tabSkills">Skills List</button>
+        <button class="popup-tab-btn" id="tabEduWork">Edu &amp; Work Exp</button>
     </div>
 
-    <div class="instruction-box">
-        ⚠️ Click Workday Skills Input Field before starting
-    </div>
+    <!-- ═══ SKILLS PANEL (unchanged) ═══ -->
+    <div class="popup-panel active" id="panelSkills">
 
-    <div class="btn-row">
-        <button id="startBtn" class="primary-btn">START</button>
-        <button id="stopBtn" class="secondary-btn" disabled>STOP</button>
-    </div>
-
-    <div class="footer">
-        <span id="logText" class="status-text" style="display: none;">Ready</span>
-
-        <div id="footerLinks" class="footer-links">
-            <a href="https://roybuilds.vercel.app/Workday_web/workday.html" id="rateLink" target="_blank">Rate Us</a>
-            <span class="separator">|</span>
-            <a href="https://buymeacoffee.com/mrigyank_roy" id="coffeeLink" target="_blank">Buy me a Coffee</a>
+        <span class="section-title">SKILLS LIST</span>
+        
+        <div class="helper-text">
+            • Enter one skill per line<br>
+            • Match spelling to Workday dropdown exactly
         </div>
+        
+        <textarea id="skillsInput" placeholder="Python&#10;Java&#10;React.js"></textarea>
+        
+        <span class="config-label">TYPING SPEED</span>
+        
+        <div class="config-section">
+            <button class="config-btn" id="btnSlow" data-val="2200">Slow</button>
+            <button class="config-btn active" id="btnNormal" data-val="1800">Normal</button>
+            <button class="config-btn" id="btnFast" data-val="1300">Fast</button>
+        </div>
+
+        <div class="instruction-box">
+            ⚠️ Click Workday Skills Input Field before starting
+        </div>
+
+        <div class="btn-row">
+            <button id="startBtn" class="primary-btn">START</button>
+            <button id="stopBtn" class="secondary-btn" disabled>STOP</button>
+        </div>
+
+        <div class="footer">
+            <span id="logText" class="status-text" style="display: none;">Ready</span>
+            <div id="footerLinks" class="footer-links">
+                <a href="https://roybuilds.vercel.app/Workday_web/workday.html" id="rateLink" target="_blank">Rate Us</a>
+                <span class="separator">|</span>
+                <a href="https://buymeacoffee.com/mrigyank_roy" id="coffeeLink" target="_blank">Buy me a Coffee</a>
+            </div>
+        </div>
+
     </div>
 
+    <!-- ═══ EDU & WORK PANEL ═══ -->
+    <div class="popup-panel" id="panelEduWork">
+
+        <span class="ew-section-title">WORK EXPERIENCE</span>
+        <div class="entry-list" id="ewWorkList"></div>
+
+        <span class="ew-section-title">EDUCATION</span>
+        <div class="entry-list" id="ewEduList"></div>
+
+        <div class="ew-warning">⚠️ Navigate to the "My Experience" page in Workday before clicking Fill</div>
+
+        <button class="manage-btn" id="manageBtn">⚙ Manage / Add Entries</button>
+
+        <div class="ew-status" id="ewStatusText"></div>
+
+        <div class="footer" style="margin-top: 10px;">
+            <div class="footer-links">
+                <a href="https://roybuilds.vercel.app/Workday_web/workday.html" target="_blank">Rate Us</a>
+                <span class="separator">|</span>
+                <a href="https://buymeacoffee.com/mrigyank_roy" target="_blank">Buy me a Coffee</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- REVIEW MODAL (unchanged) -->
     <div id="reviewModal" class="modal-overlay" style="display: none;">
         <div class="modal-content">
             <span id="closeModal" class="close-icon">&times;</span>
             <div class="modal-icon">🎉</div>
             <div class="modal-title">Enjoying the extension?</div>
             <div class="modal-desc">Support us by rating or buying a coffee!</div>
-            
             <a href="https://roybuilds.vercel.app/Workday_web/workday.html" id="modalRateBtn" class="modal-btn primary">Rate Us</a>
-            
             <a href="#" id="modalCoffeeBtn" class="bmc-image-link">
                 <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=☕&slug=mrigyank_roy&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" />
             </a>
